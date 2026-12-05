@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文知识网</title>
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">论文知识网</div>
+  <label class="graph-picker">学科
+    <select id="graph-select" title="选择知识网"></select>
+  </label>
+  <div class="spacer"></div>
+  <div class="top-actions">
+    <input id="search" type="search" placeholder="搜索关键词或论文…" autocomplete="off">
+    <div id="search-results" class="hidden"></div>
+    <button id="btn-relayout" title="重新排布当前知识网">重新布局</button>
+    <button id="btn-settings" title="API key 与对话设置">设置</button>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="graph-wrap">
+    <div id="cy"></div>
+    <div id="legend"></div>
+    <button id="legend-tab" title="展开图例">› 图例</button>
+    <div id="view-controls">
+      <button id="vc-in" title="放大">＋</button>
+      <button id="vc-out" title="缩小">－</button>
+      <button id="vc-reset" title="复位视角">⟲</button>
+      <button id="vc-pause" title="暂停转动">❚❚</button>
+    </div>
+    <div id="view-hint">拖动空白处转动 · 右键或 Shift+拖动平移 · 滚轮缩放 · 点节点转到正面</div>
+    <div id="graph-empty" class="hidden"></div>
+  </section>
+
+  <div id="splitter" title="拖动调整宽度"></div>
+
+  <aside id="side">
+    <section id="detail">
+      <div class="placeholder">
+        <h2>点一下节点或连线</h2>
+        <p>节点：查看定义、主要定理与相关论文。<br>连线：查看两个知识点之间是怎么联系起来的。</p>
+        <p>下方对话框会自动带上当前选中内容作为上下文。</p>
+      </div>
+    </section>
+
+    <section id="chat">
+      <div class="chat-head">
+        <div class="chat-focus" id="chat-focus">未选中：自由提问</div>
+        <div class="chat-controls">
+          <select id="provider"></select>
+          <select id="model"></select>
+          <input id="model-custom" class="hidden" placeholder="输入模型名">
+        </div>
+        <div class="chat-controls small">
+          <label><input type="checkbox" id="use-context" checked> 注入当前节点/连线上下文</label>
+          <span class="spacer"></span>
+          <button id="btn-export" title="导出本话题对话为 Markdown">导出</button>
+          <button id="btn-clear" title="清空本话题对话">清空</button>
+        </div>
+      </div>
+      <div id="messages"></div>
+      <form id="chat-form">
+        <textarea id="chat-input" rows="3" placeholder="针对当前节点或联系提问… (Enter 发送，Shift+Enter 换行)"></textarea>
+        <div class="chat-send">
+          <button type="button" id="btn-stop" class="hidden">停止</button>
+          <button type="submit" id="btn-send">发送</button>
+        </div>
+      </form>
+    </section>
+  </aside>
+</main>
+
+<div id="settings-modal" class="modal hidden">
+  <div class="modal-box">
+    <h2>设置</h2>
+    <p class="hint">API key 只保存在本机浏览器（localStorage），不会写进 Obsidian 库，也不会发给除对应 AI 厂商以外的任何地方。</p>
+    <label>Anthropic (Claude) API key<input type="password" id="key-anthropic" placeholder="sk-ant-…"></label>
+    <label>OpenAI (ChatGPT) API key<input type="password" id="key-openai" placeholder="sk-…"></label>
+    <label>Google (Gemini) API key<input type="password" id="key-gemini" placeholder="AIza…"></label>
+    <details>
+      <summary>OpenAI 兼容接口（可选：DeepSeek、Kimi、本地模型等）</summary>
+      <label>Base URL<input id="compat-base" placeholder="https://api.deepseek.com/v1"></label>
+      <label>API key<input type="password" id="key-compat"></label>
+    </details>
+    <label>我的研究方向（会写进每次对话的背景）<textarea id="research-profile" rows="3"></textarea></label>
+    <label>最大输出长度（tokens）<input id="max-tokens" type="number" min="256" step="256"></label>
+    <div class="modal-actions">
+      <button id="btn-settings-cancel">取消</button>
+      <button id="btn-settings-save" class="primary">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/cytoscape.min.js"></script>
+<script src="vendor/layout-base.js"></script>
+<script src="vendor/cose-base.js"></script>
+<script src="vendor/cytoscape-fcose.js"></script>
+<script src="vendor/marked.umd.js"></script>
+<script src="vendor/katex.min.js"></script>
+<script src="data/papers.js"></script>
+<script src="data/graphs.js"></script>
+<script src="render.js"></script>
+<script src="chat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
